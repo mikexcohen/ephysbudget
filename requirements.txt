@@ -1,0 +1,11 @@
+numpy>=2.0
+scipy>=1.11
+matplotlib>=3.8
+scikit-learn>=1.4
+mne>=1.8
+nibabel>=5.0          # mne.read_surface (fsaverage vertex areas)
+neuron>=8.2           # LFPy kernels
+LFPy>=2.3
+lfpykit>=0.5
+lfpykernels>=0.2
+pytest
