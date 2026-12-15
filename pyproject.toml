@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ephysbudget"
+version = "0.2.0.dev0"
+description = "Information budget of electrophysiological decoding: how much of a neural code survives to EEG/ECoG/LFP, and how much decoders realize."
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=2.0",          # np.trapezoid
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+    "mne>=1.8",
+    "nibabel>=5.0",
+]
+
+[project.optional-dependencies]
+kernels = ["neuron>=8.2", "LFPy>=2.3", "lfpykit>=0.5", "lfpykernels>=0.2"]
+test = ["pytest"]
+superres = ["zuna>=1.1"]   # ZUNA1.1 EEG upsampling (decode/superres.py); CPU torch is enough
+
+[tool.setuptools.packages.find]
+include = ["ephysbudget*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: needs fsaverage downloads or computes real LFPy kernels",
+]
+addopts = "-m 'not slow'"
+filterwarnings = ["ignore::DeprecationWarning"]
