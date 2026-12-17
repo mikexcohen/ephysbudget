@@ -2,6 +2,8 @@
 
 How much information about neural states is *physically* recoverable from electrophysiological recordings (EEG, ECoG, LFP), and how close do decoders get?
 
+The paper is published on [Arvix](https://arxiv.org/abs/2612.25541), and the pdf is here in the repo.
+
 How it works:
 - Ground-truth neural codes are simulated as rate codes in biophysically grounded populations.
 - They are turned into transmembrane currents with LFPykernels (Hagen et al. 2022) and projected to the sensors: dipoles through a BEM head model for EEG, the full laminar current profiles (near field) for ECoG grids and intracortical (Utah, laminar) arrays.
